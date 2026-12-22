@@ -1,0 +1,83 @@
+/* Common workspace navigation. On phones the same DOM moves into a modal drawer. */
+body[data-workspace] {
+  --ws-width: 212px;
+  --ws-bg: color-mix(in srgb, var(--bg) 45%, var(--bg-sunken));
+  --topbar-h: 0px;
+  padding-left: var(--ws-width);
+}
+body.ws-small { --ws-width: 72px }
+#workspace [hidden], .ws-mobile, .ws-close { display: none }
+#workspace {
+  display:flex; flex-direction:column; gap:30px; padding:24px 14px 16px;
+  position:fixed; z-index:40; inset:0 auto 0 0; width:var(--ws-width);
+  background:var(--ws-bg); color:var(--text); border-right:1px solid var(--border);
+}
+.ws-brand, .ws-mobile { align-items:center; gap:10px }
+.ws-brand { display:flex; justify-content:space-between; padding:0 2px 0 7px }
+.ws-brand button, .ws-mobile button {
+  display:grid; place-items:center; padding:0; width:32px; height:32px;
+  border:0; background:none; color:var(--text-muted); border-radius:8px;
+}
+.ws-brand .ws-close { display:none }
+.ws-brand button:hover,.ws-mobile button:hover { color:var(--text); background:var(--border) }
+.ws-brand .brand, .ws-mobile .brand { font-size:18px; gap:10px }
+.ws-links,.ws-bottom { display:flex; flex-direction:column; gap:4px }
+.ws-links { min-height:0; overflow-y:auto }
+.ws-item, .ws-account a, .ws-account .auth-menu button.avatar {
+  display:flex; flex-shrink:0; align-items:center; gap:12px; width:100%; padding:0 12px; height:42px;
+  border:0; border-radius:10px; color:var(--text-muted); background:none; text-decoration:none;
+  font:600 14px/1.3 var(--font-body); text-align:left;
+}
+.ws-item { white-space:nowrap }
+.ws-links :focus-visible { outline-offset:-3px }
+.ws-item svg, .ws-account svg { flex:none }
+.ws-item:hover, .ws-account a:hover, .ws-account .auth-menu button.avatar:hover {
+  background:color-mix(in srgb, var(--border) 70%, transparent); color:var(--text)
+}
+.ws-item[aria-current] { color:var(--tier-green-fg); background:var(--tier-green-bg); font-weight:700 }
+.ws-item.ws-build {
+  margin-bottom:16px; background:var(--accent-strong); color:var(--on-accent);
+  font-weight:700; box-shadow:var(--shadow-sm)
+}
+.ws-item.ws-build:hover { filter:brightness(1.12) }
+.ws-number {
+  color:var(--text-muted); margin-left:auto; font-size:12px; font-weight:600;
+  padding:1px 6px; border-radius:6px; background:var(--surface); border:1px solid var(--border)
+}
+.ws-ops { border-top:1px solid var(--border); margin-top:12px; padding-top:16px; display:grid; gap:4px }
+.ws-bottom { margin-top:auto }
+.ws-account { margin-top:8px; border-top:1px solid var(--border); padding-top:12px }
+.ws-account .auth-menu button.avatar { color:var(--text); height:46px; padding:0 6px; gap:10px }
+.ws-name { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.ws-initials {
+  display:grid; place-items:center; flex:none; height:32px; width:32px; border-radius:50%;
+  font-size:13px; font-weight:700; background:var(--tier-green-bg); color:var(--tier-green-fg)
+}
+.ws-account .auth-menu .auth-pop { inset:auto auto calc(100% + 8px) 0; width:max-content; max-width:min(270px,80vw); overflow-wrap:anywhere }
+.ws-small .ws-item, .ws-small .ws-account a, .ws-small .ws-account .auth-menu button.avatar {
+  justify-content:center; padding:0;
+}
+.ws-small .ws-item span, .ws-small .brand span+span, .ws-small .ws-account a span,
+.ws-small .ws-name, .ws-small .avatar svg, .ws-small .ws-number { display:none }
+.ws-small .ws-brand { flex-direction:column; padding:0; gap:20px }
+.ws-small .ws-fold { transform:rotate(180deg) }
+@media(max-width:1140px){.ws-brand .ws-fold { display:none }}
+@media(max-width:760px){
+  body[data-workspace] { padding-left:0; --topbar-h:52px }
+  .ws-mobile { display:flex; height:var(--topbar-h); padding:0 14px; gap:12px }
+  .ws-mobile .brand { font-size:17px }
+  .ws-mobile .brand-mark { width:21px; height:21px }
+  #ws-drawer { margin:0; padding:0; border:0; width:min(286px,90vw); height:100dvh; max-height:100dvh; max-width:none; background:var(--ws-bg) }
+  #ws-drawer::backdrop { background:rgba(10,18,13,.38) }
+  body:has(#ws-drawer[open]) { overflow:hidden }
+  #workspace { position:static; height:100%; padding-top:14px; padding-bottom:max(12px,env(safe-area-inset-bottom)); width:100%; border:none }
+  .ws-brand .ws-close { display:grid }
+  .ws-brand button, .ws-mobile button { width:40px; height:40px }
+  .ws-item { height:46px; font-size:16px }
+}
+@media(max-height:530px){
+  #workspace { padding-block:8px; gap:8px }
+  .ws-small .ws-brand,.ws-links,.ws-bottom { gap:0 }
+  .ws-ops,.ws-account { margin-top:2px; padding-top:2px }
+  .ws-item.ws-build { margin-bottom:6px }
+}
